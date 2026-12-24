@@ -3,115 +3,130 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
   <title>A Little Surprise for Choco 🍫</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Trebuchet MS", Arial, sans-serif;
-      color: #743d55;
-      background: linear-gradient(135deg, #fff0f5, #ffe1eb, #fff7fa);
-      display: grid;
-      place-items: center;
-      overflow-x: hidden;
-      padding: 24px;
-    }
-    .card {
-      width: min(100%, 520px);
-      background: rgba(255,255,255,.88);
-      border: 1px solid #ffd1df;
-      border-radius: 28px;
-      padding: 34px 25px;
-      text-align: center;
-      box-shadow: 0 18px 55px rgba(173, 83, 119, .16);
-      position: relative;
-      z-index: 1;
-    }
-    .eyebrow { color: #c36b8c; letter-spacing: 2px; font-size: 12px; text-transform: uppercase; }
-    h1 { color: #b64f78; font-size: clamp(30px, 8vw, 43px); margin: 12px 0 8px; }
-    .subtitle { color: #966579; line-height: 1.6; }
-    .choco { font-size: 58px; margin: 15px 0; }
-    button {
-      border: 0;
-      border-radius: 999px;
-      padding: 14px 24px;
-      background: #e879a0;
-      color: white;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: pointer;
-      box-shadow: 0 7px 18px rgba(190, 79, 121, .22);
-      transition: transform .2s, background .2s;
-    }
-    button:hover { transform: translateY(-2px); background: #d9638c; }
-    .message {
-      display: none;
-      margin-top: 24px;
-      padding: 20px;
-      border-radius: 20px;
-      background: #fff2f6;
-      border: 1px dashed #efa8bf;
-      line-height: 1.8;
-      font-size: 17px;
-      animation: appear .6s ease both;
-    }
-    .message.show { display: block; }
-    .signature { margin-top: 14px; color: #c05d82; font-weight: bold; }
-    .footer { margin-top: 22px; font-size: 12px; color: #b08094; }
-    .heart {
-      position: fixed;
-      bottom: -30px;
-      pointer-events: none;
-      animation: floatUp 5s linear forwards;
-      opacity: .8;
-      z-index: 0;
-    }
-    @keyframes floatUp {
-      to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
-    }
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    :root { --pink:#df7198; --deep:#a94d72; --ink:#754258; --soft:#fff2f6; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:22px 14px 38px; color:var(--ink); font-family:"Trebuchet MS",Arial,sans-serif; background:radial-gradient(circle at top left,#fff 0,#fff0f5 38%,#fbd9e5 100%); overflow-x:hidden; }
+    .page { width:min(100%,650px); margin:0 auto; }
+    .hero,.panel { background:rgba(255,255,255,.88); border:1px solid #f6cada; border-radius:26px; box-shadow:0 14px 40px rgba(160,76,111,.12); }
+    .hero { padding:34px 22px 28px; text-align:center; position:relative; overflow:hidden; }
+    .eyebrow { color:#bd7290; text-transform:uppercase; letter-spacing:2px; font-size:11px; }
+    h1 { color:var(--deep); font-size:clamp(32px,8vw,46px); margin:12px 0 8px; }
+    .lead { line-height:1.65; margin:0 auto 18px; max-width:440px; }
+    .choco { font-size:58px; margin:12px 0 4px; }
+    button { border:0; border-radius:999px; padding:13px 20px; background:var(--pink); color:#fff; font-size:15px; font-weight:700; cursor:pointer; box-shadow:0 7px 18px rgba(190,79,121,.2); transition:transform .2s,background .2s; }
+    button:hover { transform:translateY(-2px); background:#cc6088; }
+    button:focus-visible { outline:3px solid #9c4568; outline-offset:3px; }
+    .panel { margin-top:17px; padding:23px 19px; text-align:center; }
+    h2 { color:var(--deep); font-size:23px; margin:0 0 12px; }
+    .hidden { display:none; }
+    .note { background:var(--soft); border:1px dashed #e9a9bf; border-radius:19px; padding:18px; line-height:1.8; font-size:16px; }
+    .signature { color:#bd5d83; font-weight:bold; margin-top:12px; }
+    .bouquet { min-height:150px; display:grid; place-items:center; margin:6px 0 12px; }
+    .flowers { font-size:58px; letter-spacing:3px; display:inline-block; transform-origin:bottom center; animation:sway 3s ease-in-out infinite; filter:drop-shadow(0 8px 5px rgba(130,70,90,.12)); }
+    .bouquet-caption { font-size:14px; color:#98657a; }
+    .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:14px; }
+    .memory { min-height:120px; border-radius:17px; padding:12px 6px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px; background:linear-gradient(145deg,#ffe3ed,#fff8fb); border:1px solid #f5cada; font-size:13px; }
+    .memory span { font-size:34px; }
+    .memory small { color:#94677a; line-height:1.35; }
+    .hint { color:#987386; font-size:12px; line-height:1.5; margin:12px 0 0; }
+    .gift-box { font-size:60px; margin:8px; animation:bob 2s ease-in-out infinite; }
+    .gift-reveal { margin-top:13px; line-height:1.7; }
+    .footer { text-align:center; color:#a77b8e; font-size:12px; margin-top:19px; }
+    .heart { position:fixed; bottom:-30px; pointer-events:none; animation:floatUp 5s linear forwards; opacity:.85; z-index:5; }
+    @keyframes floatUp { to { transform:translateY(-110vh) rotate(28deg); opacity:0; } }
+    @keyframes sway { 0%,100% { transform:rotate(-5deg); } 50% { transform:rotate(5deg); } }
+    @keyframes bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
+    @media (max-width:420px) { .gallery { grid-template-columns:1fr; } .memory { min-height:86px; flex-direction:row; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; } }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="eyebrow">A tiny surprise made just for you</div>
-    <div class="choco" aria-hidden="true">🍫🌷</div>
-    <h1>My Beautiful Biwi</h1>
-    <p class="subtitle">Choco, aapke liye ek chhota sa surprise hai…</p>
-    <button id="surpriseButton" type="button">Open your surprise 💌</button>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">A tiny surprise made just for you</div>
+      <div class="choco" aria-hidden="true">🍫🌷</div>
+      <h1>My Beautiful Biwi</h1>
+      <p class="lead">Choco, aapke liye ek chhota sa surprise hai. Neeche diye gaye buttons ko tap karke apne surprises dekhiye. 💗</p>
+      <button id="openNote" type="button">Open your first surprise 💌</button>
+      <section class="note hidden" id="mainNote" aria-live="polite" style="margin-top:20px">
+        Aap mere liye sabse special gift ho jisse me hamesha apne paas sambhal kar rakhunga meri pyari darling 😘<br>
+        <strong>I love you, Choco 🍫</strong>
+        <div class="signature">— A little note, just for you ❤️</div>
+      </section>
+    </header>
 
-    <section class="message" id="message" aria-live="polite">
-      Aap mere liye sabse special gift ho jisse me hamesha apne paas sambhal kar rakhunga meri pyari darling 😘<br>
-      <strong>I love you, Choco 🍫</strong>
-      <div class="signature">— A little note, just for you ❤️</div>
+    <section class="panel">
+      <h2>Flowers for you 🌷</h2>
+      <div class="bouquet"><div class="flowers" aria-label="Animated flower bouquet">💐🌷🌸</div></div>
+      <p class="bouquet-caption">A virtual bouquet, specially for Choco.</p>
+      <button id="flowerButton" type="button">Send you flowers ✨</button>
     </section>
-    <div class="footer">Made with care • A little pink surprise</div>
+
+    <section class="panel">
+      <h2>Little memory corner 📸</h2>
+      <p class="lead">Yahan aap dono ki favourite memories ke liye jagah hai.</p>
+      <div class="gallery">
+        <div class="memory"><span>🌸</span><strong>Sweet moments</strong><small>A little happiness</small></div>
+        <div class="memory"><span>🍫</span><strong>Choco moments</strong><small>Something special</small></div>
+        <div class="memory"><span>✨</span><strong>More memories</strong><small>To be added someday</small></div>
+      </div>
+      <p class="hint">Personal photos add karne ke liye baad mein photos ko GitHub repository mein upload karke gallery cards mein unke file names lagaye ja sakte hain.</p>
+    </section>
+
+    <section class="panel">
+      <h2>One more little surprise 💝</h2>
+      <div class="gift-box" aria-hidden="true">🎁</div>
+      <button id="giftButton" type="button">Open your gift</button>
+      <div id="giftReveal" class="gift-reveal hidden" aria-live="polite">Aaj ka gift: ek reminder ki aapki smile aur khushi important hai. Hamesha khush rahiye, Choco! 🌼</div>
+    </section>
+
+    <section class="panel">
+      <h2>A few sweet notes 💗</h2>
+      <p id="rotatingNote" class="note">Aapki smile aapke din ko aur bhi khoobsurat bana de. 🌷</p>
+      <button id="nextNote" type="button">Read another note</button>
+    </section>
+    <div class="footer">Made with care • A little pink surprise for Choco 🍫</div>
   </main>
 
   <script>
-    const button = document.getElementById("surpriseButton");
-    const message = document.getElementById("message");
-
-    button.addEventListener("click", () => {
-      message.classList.add("show");
-      button.textContent = "Surprise opened 💗";
-      button.disabled = true;
-      button.style.opacity = "0.8";
-      for (let i = 0; i < 18; i++) {
-        setTimeout(createHeart, i * 120);
-      }
+    const openNote = document.getElementById('openNote');
+    const mainNote = document.getElementById('mainNote');
+    openNote.addEventListener('click', () => {
+      mainNote.classList.remove('hidden');
+      openNote.textContent = 'Your surprise is open 💗';
+      burstHearts(18);
     });
-
+    document.getElementById('flowerButton').addEventListener('click', () => {
+      burstHearts(24);
+      document.querySelector('.bouquet-caption').textContent = 'Aapke liye dher saare virtual flowers! 🌷';
+    });
+    document.getElementById('giftButton').addEventListener('click', () => {
+      document.getElementById('giftReveal').classList.remove('hidden');
+      burstHearts(16);
+    });
+    const notes = [
+      'Aapki smile aapke din ko aur bhi khoobsurat bana de. 🌷',
+      'Chhoti-chhoti khushiyan aapke har din ka hissa banein. ✨',
+      'Aap special hain — ye baat kabhi mat bhooliyega. 💗',
+      'Aaj ka din aapke liye pyaari si khushi lekar aaye. 🌸'
+    ];
+    let noteIndex = 0;
+    document.getElementById('nextNote').addEventListener('click', () => {
+      noteIndex = (noteIndex + 1) % notes.length;
+      document.getElementById('rotatingNote').textContent = notes[noteIndex];
+    });
+    function burstHearts(count) {
+      for (let i = 0; i < count; i++) setTimeout(createHeart, i * 90);
+    }
     function createHeart() {
-      const heart = document.createElement("span");
-      heart.className = "heart";
-      heart.textContent = ["💗", "💕", "🌸", "✨"][Math.floor(Math.random() * 4)];
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = (16 + Math.random() * 18) + "px";
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = ['💗','💕','🌸','✨'][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (16 + Math.random() * 18) + 'px';
       document.body.appendChild(heart);
       setTimeout(() => heart.remove(), 5200);
     }
